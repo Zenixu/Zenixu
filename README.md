@@ -86,57 +86,33 @@ const ibnurch = {
 
 ### Languages
 <p>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-  <img src="https://img.shields.io/badge/Sass-CC6699?style=for-the-badge&logo=sass&logoColor=white" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" />
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=postgresql&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white" />
+  <img src="https://skillicons.dev/icons?i=js,ts,py,html,css,sass,java,postgres,bash,go" />
 </p>
 
 ### Frameworks & Libraries
 <p>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Astro-FF5D01?style=for-the-badge&logo=astro&logoColor=white" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
-  <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" />
+  <img src="https://skillicons.dev/icons?i=nodejs,react,nextjs,astro,tailwind,express,fastapi,flutter,spring,godot" />
+  <img src="https://cdn.simpleicons.org/framer/0055FF" height="48" />
+  <img src="https://cdn.simpleicons.org/capacitor/119EFF" height="48" />
 </p>
 
 ### Tools & Platforms
 <p>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white" />
-  <img src="https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white" />
-  <img src="https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" />
-  <img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
+  <img src="https://skillicons.dev/icons?i=git,docker,githubactions,vercel,linux,arch,pnpm" />
+  <img src="https://cdn.simpleicons.org/n8n/EA4B71" height="48" />
+  <img src="https://cdn.simpleicons.org/telegram/26A5E4" height="48" />
+  <img src="https://cdn.simpleicons.org/whatsapp/25D366" height="48" />
 </p>
 
 ### AI & Automation
 <p>
-  <img src="https://img.shields.io/badge/Hermes_Agent-A855F7?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/9Router-FF6B35?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenClaw-00C853?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" />
-  <img src="https://img.shields.io/badge/Groq-00A95C?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/Antigravity-FF6B35?style=for-the-badge&logoColor=white" />
-  <img src="https://img.shields.io/badge/OpenCode-000000?style=for-the-badge&logoColor=white" />
+  <img src="https://cdn.simpleicons.org/googlegemini/4285F4" height="48" />
+  <img src="https://cdn.simpleicons.org/opencode/8B8B8B" height="48" />
 </p>
 
 ### Tools & Editors
 <p>
-  <img src="https://img.shields.io/badge/VSCode-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
-  <img src="https://img.shields.io/badge/Obsidian-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white" />
+  <img src="https://skillicons.dev/icons?i=vscode,obsidian" />
 </p>
 
 </div>
@@ -150,33 +126,9 @@ const ibnurch = {
 
 ## 📊 GitHub Statistics
 
-<!-- Stats Cards -->
-<p>
-  <img src="https://github-readme-stats.vercel.app/api?username=Zenixu&show_icons=true&theme=midnight-purple&hide_border=true&bg_color=0D1117&title_color=A855F7&icon_color=A855F7&text_color=FFFFFF&border_color=A855F7" height="180" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Zenixu&theme=midnight-purple&hide_border=true&bg_color=0D1117&title_color=A855F7&text_color=FFFFFF&border_color=A855F7&layout=compact&langs_count=10" height="180" />
-</p>
-
 <!-- Streak Stats -->
 <p>
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=Zenixu&theme=midnight-purple&hide_border=true&background=0D1117&stroke=A855F7&ring=A855F7&fire=A855F7&currStreakLabel=A855F7" height="180" />
-</p>
-
-<!-- Contribution Graph -->
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Zenixu&bg_color=0D1117&color=A855F7&line=A855F7&point=FFFFFF&hide_border=true&area=true" width="100%" />
-
-</div>
-
-<br>
-
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
-
-<!-- Trophies Section -->
-<div align="center">
-
-## 🏆 GitHub Trophies
-
-<p>
-  <img src="https://github-profile-trophy.vercel.app/?username=Zenixu&theme=algolia&no-frame=true&no-bg=true&column=7&margin-w=8&margin-h=8" width="100%" />
 </p>
 
 </div>
@@ -215,22 +167,13 @@ const ibnurch = {
 
 | Project | Description | Tech |
 |---------|-------------|------|
-| 🌐 **[Aruthtale](https://aruthtales.my.id)** | Studio web & portfolio — showcase karya + profil personal | Next.js, TypeScript, pnpm monorepo |
-| 🤖 **Aruthtale Bot** | WhatsApp & Telegram AI bot ecosystem | Node.js, Baileys, Telegram API |
-| 🌐 **Arutha** | Full-stack web application | TypeScript, React, Next.js |
-| 💼 **Rch Portfolio** | Personal portfolio website | HTML, CSS, JavaScript, Astro |
-
-</div>
-
-<br>
-
-<img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%">
-
-<!-- Spotify Section -->
-<div align="center">
-
-## 🎶 Spotify Activity
-[![Recently Played](https://spotify-recently-played-readme.vercel.app/api?user=31d4psh6tebtpg66hlfvkbuh5ly4&count=5&unique=true)](https://open.spotify.com/user/31d4psh6tebtpg66hlfvkbuh5ly4)
+| 🌐 **[Arfolio](https://github.com/Zenixu/Arfolio)** | Monorepo portfolio 2 situs — showcase karya + profil personal, kini pakai Motion | TypeScript, Next.js 15, React 19, Tailwind v4, pnpm |
+| 🎬 **ArWatcher** | Nonton bareng privat — sinkronisasi real-time, kontrol host, tandai momen | TypeScript, Next.js 16, Prisma, PostgreSQL, Motion |
+| 🎮 **Arutha** | RPG pengembangan diri + pendamping AI, untuk Traspac Competition 2027 | Go (Fiber), TypeScript, Next.js 16, Capacitor |
+| 🤖 **Chize** | Bot Discord `c!ask` AI + mini games + voice, jalan di Hermes | JavaScript, Node.js, discord.js, Voice + TTS |
+| 📚 **[QibookShelf-Be](https://github.com/Zenixu/QibookShelf-Be)** | REST API pencatat koleksi buku + riwayat baca | Java 25, Spring Boot, PostgreSQL, JWT |
+| 🐚 **InstaboxScript** | Orkestrator rotasi 1 bot Discord di 3 sandbox Instabox | Shell, Bash, cron |
+| 🐍 **[PYTHONZIE](https://github.com/Zenixu/PYTHONZIE)** | Latihan & eksperimen Python | Python |
 
 </div>
 
@@ -263,5 +206,3 @@ const ibnurch = {
 
 <!-- Wave Footer -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=12,2,12&height=150&section=footer&text=See%20You%20Around!&fontSize=24&fontColor=fff&animation=fadeIn&fontAlignY=70" width="100%" />
-
-
