@@ -171,8 +171,6 @@ const ibnurch = {
 | 🎬 **ArWatcher** | Nonton bareng privat — sinkronisasi real-time, kontrol host, tandai momen | TypeScript, Next.js 16, Prisma, PostgreSQL, Motion |
 | 🎮 **Arutha** | RPG pengembangan diri + pendamping AI, untuk Traspac Competition 2027 | Go (Fiber), TypeScript, Next.js 16, Capacitor |
 | 🤖 **Chize** | Bot Discord `c!ask` AI + mini games + voice, jalan di Hermes | JavaScript, Node.js, discord.js, Voice + TTS |
-| 📚 **[QibookShelf-Be](https://github.com/Zenixu/QibookShelf-Be)** | REST API pencatat koleksi buku + riwayat baca | Java 25, Spring Boot, PostgreSQL, JWT |
-| 🐚 **InstaboxScript** | Orkestrator rotasi 1 bot Discord di 3 sandbox Instabox | Shell, Bash, cron |
 | 🐍 **[PYTHONZIE](https://github.com/Zenixu/PYTHONZIE)** | Latihan & eksperimen Python | Python |
 
 </div>
