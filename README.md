@@ -42,7 +42,6 @@ const ibnurch = {
 |---|---|
 | 🔭 **Working on** | Aruthtales ecosystem — Arutha, ArWatcher, Arfolio, plus Chize bot & Hermes agents |
 | 🏢 **Organization** | Building in [**@Aruthtales**](https://github.com/Aruthtales) — most of my active repos live there |
-| 💼 **Currently** | Backend Dev intern at PT ASQI Digital Innovation — Kantin Skoolia |
 | 🌱 **Learning** | AI agents, automation, DevOps workflows |
 | 💬 **Ask me about** | Full-stack web dev, bots & automation, manhwa, anime, music |
 | ⚡ **Fun fact** | I love candy 🍬 |
