@@ -40,9 +40,11 @@ const ibnurch = {
 
 | | |
 |---|---|
-| 🔭 **Working on** | Aruthtale Ecosystem — WA & Telegram bots, content pipelines, multi-agent systems |
-| 🌱 **Learning** | Advanced automation, AI agents, DevOps workflows |
-| 💬 **Ask me about** | Manhwa, music playlists, anime, web development |
+| 🔭 **Working on** | Aruthtales ecosystem — Arutha, ArWatcher, Arfolio, plus Chize bot & Hermes agents |
+| 🏢 **Organization** | Building in [**@Aruthtales**](https://github.com/Aruthtales) — most of my active repos live there |
+| 💼 **Currently** | Backend Dev intern at PT ASQI Digital Innovation — Kantin Skoolia |
+| 🌱 **Learning** | AI agents, automation, DevOps workflows |
+| 💬 **Ask me about** | Full-stack web dev, bots & automation, manhwa, anime, music |
 | ⚡ **Fun fact** | I love candy 🍬 |
 | 🎵 **Fav song** | *if u could see me cryin' in my room* |
 
@@ -55,28 +57,14 @@ const ibnurch = {
 
 ## 🤝 Connect With Me
 
-<!-- Social Media Badges -->
+<!-- Social Media Logos -->
 <p>
-<a href="https://aruthtales.my.id">
-  <img src="https://img.shields.io/badge/Website-aruthtales.my.id-A855F7?style=for-the-badge&logo=vercel&logoColor=white&labelColor=1a1a2e" />
-</a>
-<a href="https://rchibnu.aruthtales.my.id">
-  <img src="https://img.shields.io/badge/Portfolio-rchibnu.aruthtales.my.id-6366F1?style=for-the-badge&logo=about.me&logoColor=white&labelColor=1a1a2e" />
-</a>
-</p>
-<p>
-<a href="https://instagram.com/zennrch">
-  <img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white&labelColor=1a1a2e" />
-</a>
-<a href="https://discord.gg/elloe">
-  <img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white&labelColor=1a1a2e" />
-</a>
-<a href="https://open.spotify.com/user/31d4psh6tebtpg66hlfvkbuh5ly4?si=VKC6EPmOTP2Ed6iEWUxq5Q">
-  <img src="https://img.shields.io/badge/Spotify-1DB954?style=for-the-badge&logo=spotify&logoColor=white&labelColor=1a1a2e" />
-</a>
-<a href="https://github.com/Zenixu">
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1a2e" />
-</a>
+<a href="https://aruthtales.my.id" title="Website"><img src="https://cdn.simpleicons.org/vercel/FFFFFF" height="48" /></a>
+<a href="https://rchibnu.aruthtales.my.id" title="Portfolio"><img src="https://cdn.simpleicons.org/aboutdotme/6366F1" height="48" /></a>
+<a href="https://instagram.com/zennrch" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" height="48" /></a>
+<a href="https://discord.gg/elloe" title="Discord"><img src="https://cdn.simpleicons.org/discord/5865F2" height="48" /></a>
+<a href="https://open.spotify.com/user/31d4psh6tebtpg66hlfvkbuh5ly4?si=VKC6EPmOTP2Ed6iEWUxq5Q" title="Spotify"><img src="https://cdn.simpleicons.org/spotify/1DB954" height="48" /></a>
+<a href="https://github.com/Zenixu" title="GitHub"><img src="https://cdn.simpleicons.org/github/FFFFFF" height="48" /></a>
 </p>
 
 </div>
@@ -134,7 +122,7 @@ const ibnurch = {
 
 <!-- Stats + Streak -->
 <p>
-  <img src="https://github-readme-stats.vercel.app/api?username=Zenixu&show_icons=true&count_private=true&include_all_commits=true&hide_border=true&bg_color=0D1117&title_color=A855F7&icon_color=A855F7&text_color=c9d1d9" height="180" />
+  <img src="https://github-readme-stats.vercel.app/api?username=Zenixu&show_icons=true&count_private=true&hide_border=true&bg_color=0D1117&title_color=A855F7&icon_color=A855F7&text_color=c9d1d9" height="180" />
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=Zenixu&theme=midnight-purple&hide_border=true&background=0D1117&stroke=A855F7&ring=A855F7&fire=A855F7&currStreakLabel=A855F7" height="180" />
 </p>
 
