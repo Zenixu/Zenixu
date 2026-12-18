@@ -58,8 +58,8 @@ const ibnurch = {
 
 <!-- Social Media Logos -->
 <p>
-<a href="https://aruthtales.my.id" title="Website"><img src="https://cdn.simpleicons.org/vercel/FFFFFF" height="48" /></a>
-<a href="https://rchibnu.aruthtales.my.id" title="Portfolio"><img src="https://cdn.simpleicons.org/aboutdotme/6366F1" height="48" /></a>
+<a href="https://aruthtales.my.id" title="Website — aruthtales.my.id"><img src="assets/aruthtales-logo.png" alt="aruthtales.my.id" width="48" height="48" /></a>
+<a href="https://rchibnu.aruthtales.my.id" title="Portfolio — rchibnu.aruthtales.my.id"><img src="assets/rchibnu-logo.png" alt="rchibnu.aruthtales.my.id" width="48" height="48" /></a>
 <a href="https://instagram.com/zennrch" title="Instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" height="48" /></a>
 <a href="https://discord.gg/elloe" title="Discord"><img src="https://cdn.simpleicons.org/discord/5865F2" height="48" /></a>
 <a href="https://open.spotify.com/user/31d4psh6tebtpg66hlfvkbuh5ly4?si=VKC6EPmOTP2Ed6iEWUxq5Q" title="Spotify"><img src="https://cdn.simpleicons.org/spotify/1DB954" height="48" /></a>
