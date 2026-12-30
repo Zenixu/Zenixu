@@ -88,8 +88,8 @@ def sketch_rect(d, box, width=3, seed=1, radius=14):
         steps = max(2, int(math.hypot(bx - ax, by - ay) / (46 * S)))
         for t in range(steps):
             f = t / steps
-            pts.append((ax + (bx - ax) * f + rng.uniform(-1.1, 1.1) * S,
-                        ay + (by - ay) * f + rng.uniform(-1.1, 1.1) * S))
+            pts.append((ax + (bx - ax) * f + rng.uniform(-0.55, 0.55) * S,
+                        ay + (by - ay) * f + rng.uniform(-0.55, 0.55) * S))
     d.line(pts + [pts[0]], fill=INK, width=width * S, joint="curve")
 
 
@@ -273,16 +273,16 @@ def banner():
 
 def stats(user, stars, since, days, total, cur=0, best=0):
     img, d = card(432, 360, seed=21)
-    text(d, (34, 26), f"GITHUB · SINCE {since}", font("gaegu", 15), spacing=3)
+    text(d, (36, 28), f"GITHUB · SINCE {since}", font("gaegu", 15), spacing=3)
     big = total if total is not None else user["public_repos"]
-    text(d, (32, 48), f"{big:,}", font("caveat", 84))
-    text(d, (34, 142), "contributions, last 12 months" if total is not None else "public repositories",
+    text(d, (34, 54), f"{big:,}", font("caveat", 80))
+    text(d, (36, 146), "contributions, last 12 months" if total is not None else "public repositories",
          font("gaegu", 21))
     grade, percentile = rank_inputs(user, stars)
-    sketch_rect(d, (322, 52, 400, 150), width=2, seed=25, radius=10)
-    text(d, (361, 60), grade, font("caveat", 56), anchor="ma")
-    text(d, (361, 118), "RATING", font("gaegu", 13), fill=GRAY, anchor="ma", spacing=1)
-    text(d, (361, 134), f"top {percentile:.1f}%", font("gaegu", 12), fill=GRAY, anchor="ma")
+    sketch_rect(d, (326, 56, 396, 148), width=2, seed=25, radius=10)
+    text(d, (361, 62), grade, font("caveat", 52), anchor="ma")
+    text(d, (361, 116), "RATING", font("gaegu", 13), fill=GRAY, anchor="ma", spacing=1)
+    text(d, (361, 132), f"top {percentile:.1f}%", font("gaegu", 12), fill=GRAY, anchor="ma")
     # monthly bars, last 12 months
     today = datetime.now(timezone.utc).date()
     months = []
@@ -295,10 +295,10 @@ def stats(user, stars, since, days, total, cur=0, best=0):
     months.reverse()
     vals = [sum(v for dte, v in days.items() if (dte.year, dte.month) == ym) for ym in months]
     peak = max(vals) or 1
-    base, top = 258, 196
-    bw = (432 - 68 - 11 * 7) / 12
+    base, top = 262, 188
+    bw = (432 - 72 - 11 * 8) / 12
     for i, ((yy, mm), v) in enumerate(zip(months, vals)):
-        x = 34 + i * (bw + 7)
+        x = 36 + i * (bw + 8)
         h = max(4, (base - top) * v / peak)
         box = [x * S, (base - h) * S, (x + bw) * S, base * S]
         if v == peak and v > 0:
@@ -306,34 +306,34 @@ def stats(user, stars, since, days, total, cur=0, best=0):
         else:
             d.rectangle(box, outline=INK, width=2 * S)
         text(d, (x + bw / 2, base + 5), "JFMAMJJASOND"[mm - 1], font("gaegu", 13), fill=GRAY, anchor="ma")
-    d.line([30 * S, base * S, 402 * S, base * S], fill=INK, width=2 * S)
+    d.line([36 * S, base * S, 396 * S, base * S], fill=INK, width=2 * S)
     cells = [("REPOSITORIES", user["public_repos"]), ("STARS EARNED", stars), ("FOLLOWERS", user["followers"])]
-    cw = (432 - 68 - 2 * 12) / 3
+    cw = (432 - 72 - 2 * 12) / 3
     for i, (label, val) in enumerate(cells):
-        x = 34 + i * (cw + 12)
-        sketch_rect(d, (x, 288, x + cw, 338), width=2, seed=30 + i, radius=8)
-        text(d, (x + 12, 295), label, font("gaegu", 12), fill=GRAY, spacing=1)
-        text(d, (x + 12, 310), str(val), font("gaegu-bold", 26))
+        x = 36 + i * (cw + 12)
+        sketch_rect(d, (x, 292, x + cw, 340), width=2, seed=30 + i, radius=8)
+        text(d, (x + 12, 299), label, font("gaegu", 12), fill=GRAY, spacing=1)
+        text(d, (x + 12, 313), str(val), font("gaegu-bold", 26))
     save(img, "stats.png")
 
 
 def dreamer(days, cur, best, active):
     img, d = card(432, 360, seed=41)
     name, note = personality(days, best)
-    text(d, (34, 26), "WHITE SPACE · LAST 12 MONTHS", font("gaegu", 15), spacing=3)
+    text(d, (36, 28), "WHITE SPACE · LAST 12 MONTHS", font("gaegu", 15), spacing=3)
     words = name.split(" ", 1)
-    text(d, (32, 46), words[0], font("caveat", 64))
+    text(d, (34, 52), words[0], font("caveat", 60))
     second = words[1] if len(words) > 1 else ""
     size = 76
     while size > 30 and text_w(d, second, font("caveat", size)) > 432 - 64:
         size -= 4
-    text(d, (32, 104), second, font("caveat", size))
-    text(d, (34, 188), "coding personality", font("gaegu", 20))
+    text(d, (34, 106), second, font("caveat", size))
+    text(d, (36, 190), "coding personality", font("gaegu", 20))
     f = font("gaegu", 19)
     w = text_w(d, note, f)
-    d.rounded_rectangle([34 * S, 216 * S, (34 + w + 36) * S, 250 * S], radius=17 * S, fill=INK)
-    text(d, (52, 222), note, f, fill=(255, 255, 255))
-    text(d, (34, 258), f"streak {cur} days now - best {best} - active {active} days",
+    d.rounded_rectangle([36 * S, 218 * S, (36 + w + 36) * S, 252 * S], radius=17 * S, fill=INK)
+    text(d, (54, 224), note, f, fill=(255, 255, 255))
+    text(d, (36, 264), f"streak {cur} days now - best {best} - active {active} days",
          font("gaegu", 18), fill=(51, 51, 51))
     # dot heatmap: last 26 weeks
     today = datetime.now(timezone.utc).date()
@@ -344,7 +344,7 @@ def dreamer(days, cur, best, active):
         col, row = i // 7, i % 7
         v = days.get(dte, 0)
         fill = LIGHT if v == 0 else (INK if v >= peak * 0.55 else (136, 136, 136))
-        x, y = 36 + col * 14.2, 288 + row * 9.5
+        x, y = 37 + col * 13.9, 296 + row * 9
         d.ellipse([x * S, y * S, (x + 8) * S, (y + 8) * S], fill=fill)
     save(img, "personality.png")
     return name, note
