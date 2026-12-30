@@ -186,6 +186,14 @@ def personality(days, best_streak):
     return "The Dreamer", "still dreaming, still building"
 
 
+def grade_of(total, stars, followers, best_streak):
+    score = total / 15 + stars * 4 + followers * 2 + best_streak * 1.5
+    for limit, g in [(160, "S"), (120, "A+"), (90, "A"), (65, "B+"), (45, "B"), (28, "C+")]:
+        if score >= limit:
+            return g
+    return "C"
+
+
 # --------------------------------------------------------------------- cards
 def banner():
     img, d = card(880, 340, seed=11)
@@ -211,13 +219,17 @@ def banner():
     save(img, "banner.png")
 
 
-def stats(user, stars, since, days, total):
+def stats(user, stars, since, days, total, cur=0, best=0):
     img, d = card(432, 360, seed=21)
     text(d, (34, 26), f"GITHUB · SINCE {since}", font("gaegu", 15), spacing=3)
     big = total if total is not None else user["public_repos"]
     text(d, (32, 48), f"{big:,}", font("caveat", 84))
     text(d, (34, 142), "contributions, last 12 months" if total is not None else "public repositories",
          font("gaegu", 21))
+    grade = grade_of(total or 0, stars, user["followers"], best)
+    sketch_rect(d, (330, 52, 398, 150), width=2, seed=25, radius=10)
+    text(d, (364, 60), grade, font("caveat", 56), anchor="ma")
+    text(d, (364, 122), "RATING", font("gaegu", 13), fill=GRAY, anchor="ma", spacing=2)
     # monthly bars, last 12 months
     today = datetime.now(timezone.utc).date()
     months = []
@@ -268,6 +280,8 @@ def dreamer(days, cur, best, active):
     w = text_w(d, note, f)
     d.rounded_rectangle([34 * S, 216 * S, (34 + w + 36) * S, 250 * S], radius=17 * S, fill=INK)
     text(d, (52, 222), note, f, fill=(255, 255, 255))
+    text(d, (34, 258), f"streak {cur} days now - best {best} - active {active} days",
+         font("gaegu", 18), fill=(51, 51, 51))
     # dot heatmap: last 26 weeks
     today = datetime.now(timezone.utc).date()
     start = today - timedelta(days=26 * 7 - 1)
@@ -277,7 +291,7 @@ def dreamer(days, cur, best, active):
         col, row = i // 7, i % 7
         v = days.get(dte, 0)
         fill = LIGHT if v == 0 else (INK if v >= peak * 0.55 else (136, 136, 136))
-        x, y = 36 + col * 14.2, 268 + row * 11
+        x, y = 36 + col * 14.2, 288 + row * 9.5
         d.ellipse([x * S, y * S, (x + 8) * S, (y + 8) * S], fill=fill)
     save(img, "personality.png")
     return name, note
@@ -300,36 +314,36 @@ def tech():
     save(img, "tech.png")
 
 
+def section_header(title, name, seed):
+    img, d = card(880, 84, seed=seed)
+    text(d, (42, 18), title, font("caveat", 46))
+    save(img, name)
+
+
 def social():
-    img, d = card(880, 252, seed=61)
-    text(d, (42, 24), "Social", font("caveat", 48))
+    section_header("Social", "social-header.png", 61)
     items = [("instagram", "Instagram", "@aruthtale"), ("tiktok", "TikTok", "@aruthtale"),
              ("github", "GitHub", "@Zenixu"), ("discord", "Discord", "aruthtale")]
     for i, (ic, name, handle) in enumerate(items):
-        x = 42 + (i % 2) * 408
-        y = 92 + (i // 2) * 76
-        sketch_rect(d, (x, y, x + 388, y + 62), width=2, seed=70 + i, radius=9)
-        img.paste(icon(ic, 34), ((x + 18) * S, (y + 14) * S), icon(ic, 34))
-        text(d, (x + 70, y + 8), name, font("gaegu-bold", 23))
-        text(d, (x + 70, y + 36), handle, font("gaegu", 18), fill=GRAY)
-    save(img, "social.png")
+        img, d = card(432, 92, seed=70 + i)
+        img.paste(icon(ic, 36), (26 * S, 28 * S), icon(ic, 36))
+        text(d, (82, 20), name, font("gaegu-bold", 25))
+        text(d, (82, 52), handle, font("gaegu", 19), fill=GRAY)
+        save(img, f"social-{ic}.png")
 
 
 def work():
-    img, d = card(880, 300, seed=81)
-    text(d, (42, 24), "Selected work", font("caveat", 48))
-    items = [("Arutha", "Pendamping refleksi harian dengan Soul Arbiter.", "NEXT.JS · SUPABASE"),
-             ("ArWatcher", "Nonton bareng privat, playback sinkron + chat.", "NEXT.JS · SOCKET.IO"),
-             ("ArNest", "Keuangan pribadi offline-first, data lokal utama.", "NEXT.JS · CAPACITOR"),
-             ("Kantin Skoolia", "Backend kantin sekolah, PKL di PT ASQI.", "JAVA · SPRING BOOT")]
-    for i, (name, desc, tags) in enumerate(items):
-        x = 42 + (i % 2) * 408
-        y = 92 + (i // 2) * 98
-        sketch_rect(d, (x, y, x + 388, y + 86), width=2, seed=90 + i, radius=9)
-        text(d, (x + 18, y + 10), name, font("gaegu-bold", 25))
-        text(d, (x + 18, y + 42), desc, font("gaegu", 17), fill=(51, 51, 51))
-        text(d, (x + 18, y + 64), tags, font("gaegu", 12), fill=GRAY, spacing=2)
-    save(img, "work.png")
+    section_header("Selected work", "work-header.png", 81)
+    items = [("arutha", "Arutha", "Pendamping refleksi harian dengan Soul Arbiter.", "NEXT.JS \u00b7 SUPABASE"),
+             ("arwatcher", "ArWatcher", "Nonton bareng privat, playback sinkron + chat.", "NEXT.JS \u00b7 SOCKET.IO"),
+             ("arnest", "ArNest", "Keuangan pribadi offline-first, data lokal utama.", "NEXT.JS \u00b7 CAPACITOR"),
+             ("kantin", "Kantin Skoolia", "Backend kantin sekolah, PKL di PT ASQI.", "JAVA \u00b7 SPRING BOOT")]
+    for i, (slug, name, desc, tags) in enumerate(items):
+        img, d = card(432, 116, seed=90 + i)
+        text(d, (28, 16), name, font("gaegu-bold", 27))
+        text(d, (28, 52), desc, font("gaegu", 17), fill=(51, 51, 51))
+        text(d, (28, 82), tags, font("gaegu", 12), fill=GRAY, spacing=2)
+        save(img, f"work-{slug}.png")
 
 
 def findme():
@@ -348,7 +362,7 @@ def main():
     print(f"repos={user['public_repos']} stars={stars} followers={user['followers']} "
           f"total={total} streak cur={cur} best={best} active={active}")
     banner()
-    stats(user, stars, since, days, total)
+    stats(user, stars, since, days, total, cur, best)
     dreamer(days, cur, best, active)
     tech()
     social()
