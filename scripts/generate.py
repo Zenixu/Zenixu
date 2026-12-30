@@ -104,6 +104,8 @@ def card(w, h, seed=1):
 def text(d, xy, s, fnt, fill=INK, anchor="la", spacing=0):
     x, y = xy[0] * S, xy[1] * S
     if spacing:
+        if anchor == "ma":
+            x -= (text_w(d, s, fnt, spacing) * S) / 2
         for ch in s:
             d.text((x, y), ch, font=fnt, fill=fill, anchor="la")
             x += d.textlength(ch, font=fnt) + spacing * S
