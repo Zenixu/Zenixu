@@ -186,12 +186,62 @@ def personality(days, best_streak):
     return "The Dreamer", "still dreaming, still building"
 
 
-def grade_of(total, stars, followers, best_streak):
-    score = total / 15 + stars * 4 + followers * 2 + best_streak * 1.5
-    for limit, g in [(160, "S"), (120, "A+"), (90, "A"), (65, "B+"), (45, "B"), (28, "C+")]:
-        if score >= limit:
-            return g
-    return "C"
+def _exp_cdf(x):
+    return 1 - 2 ** (-x)
+
+
+def _log_normal_cdf(x):
+    return x / (1 + x)
+
+
+def official_rank(commits, prs, issues, reviews, stars, followers):
+    """github-readme-stats calculateRank, verbatim formula."""
+    medians = {"commits": 250, "prs": 50, "issues": 25, "reviews": 2, "stars": 50, "followers": 10}
+    weights = {"commits": 2, "prs": 3, "issues": 1, "reviews": 1, "stars": 4, "followers": 1}
+    total_weight = sum(weights.values())
+    score = (
+        weights["commits"] * _exp_cdf(commits / medians["commits"])
+        + weights["prs"] * _exp_cdf(prs / medians["prs"])
+        + weights["issues"] * _exp_cdf(issues / medians["issues"])
+        + weights["reviews"] * _exp_cdf(reviews / medians["reviews"])
+        + weights["stars"] * _log_normal_cdf(stars / medians["stars"])
+        + weights["followers"] * _log_normal_cdf(followers / medians["followers"])
+    ) / total_weight
+    percentile = (1 - score) * 100
+    levels = ["S", "A+", "A", "B+", "B", "C+", "C", "D"]
+    thresholds = [1, 12.5, 25, 37.5, 50, 62.5, 75, 87.5, 100]
+    grade = next(lv for lv, th in zip(levels, thresholds) if percentile <= th)
+    return grade, percentile
+
+
+def rank_inputs(user, stars):
+    """Counts the official formula needs, from GitHub search + GraphQL."""
+    def search_count(q):
+        try:
+            return fetch_json(f"https://api.github.com/search/issues?q={q}&per_page=1")["total_count"]
+        except Exception as e:
+            print("search failed", q, e)
+            return 0
+    prs = search_count(f"author:{USER}+type:pr")
+    issues = search_count(f"author:{USER}+type:issue")
+    commits, reviews = 0, 0
+    try:
+        commits = fetch_json(
+            f"https://api.github.com/search/commits?q=author:{USER}&per_page=1")["total_count"]
+    except Exception as e:
+        print("commit search failed", e)
+    if TOKEN:
+        q = {"query": """query($login:String!){user(login:$login){
+            contributionsCollection{totalPullRequestReviewContributions}}}""",
+             "variables": {"login": USER}}
+        try:
+            resp = fetch_json("https://api.github.com/graphql", data=json.dumps(q).encode())
+            reviews = resp["data"]["user"]["contributionsCollection"]["totalPullRequestReviewContributions"]
+        except Exception as e:
+            print("reviews graphql failed", e)
+    print(f"rank inputs commits={commits} prs={prs} issues={issues} reviews={reviews} "
+          f"stars={stars} followers={user['followers']}")
+    return official_rank(commits, prs, issues, reviews, stars, user["followers"])
 
 
 # --------------------------------------------------------------------- cards
@@ -226,10 +276,11 @@ def stats(user, stars, since, days, total, cur=0, best=0):
     text(d, (32, 48), f"{big:,}", font("caveat", 84))
     text(d, (34, 142), "contributions, last 12 months" if total is not None else "public repositories",
          font("gaegu", 21))
-    grade = grade_of(total or 0, stars, user["followers"], best)
-    sketch_rect(d, (330, 52, 398, 150), width=2, seed=25, radius=10)
-    text(d, (364, 60), grade, font("caveat", 56), anchor="ma")
-    text(d, (364, 122), "RATING", font("gaegu", 13), fill=GRAY, anchor="ma", spacing=2)
+    grade, percentile = rank_inputs(user, stars)
+    sketch_rect(d, (322, 52, 400, 150), width=2, seed=25, radius=10)
+    text(d, (361, 60), grade, font("caveat", 56), anchor="ma")
+    text(d, (361, 118), "RATING", font("gaegu", 13), fill=GRAY, anchor="ma", spacing=1)
+    text(d, (361, 134), f"top {percentile:.1f}%", font("gaegu", 12), fill=GRAY, anchor="ma")
     # monthly bars, last 12 months
     today = datetime.now(timezone.utc).date()
     months = []
