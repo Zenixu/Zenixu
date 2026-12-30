@@ -1,0 +1,44 @@
+name: Update profile cards
+
+on:
+  schedule:
+    - cron: "17 19 * * *" # daily 02:17 WIB
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-cards.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-cards
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install pillow cairosvg
+      - name: Generate cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/generate.py
+      - name: Commit updated cards
+        run: |
+          git config user.name "Zennrch"
+          git config user.email "165318106+Zenixu@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "No card changes"
+          else
+            git commit -m "chore(profile): update White Space cards"
+            git push
+          fi
