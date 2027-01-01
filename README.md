@@ -14,7 +14,7 @@
 <a href="https://instagram.com/aruthtale"><img src="assets/social-instagram.png" width="49%" alt="Instagram @aruthtale" /></a>
 <a href="https://tiktok.com/@aruthtale"><img src="assets/social-tiktok.png" width="49%" alt="TikTok @aruthtale" /></a>
 <a href="https://github.com/Zenixu"><img src="assets/social-github.png" width="49%" alt="GitHub @Zenixu" /></a>
-<a href="https://discord.com/users/aruthtale"><img src="assets/social-discord.png" width="49%" alt="Discord aruthtale" /></a>
+<a href="https://discord.com/users/798916044546113546"><img src="assets/social-discord.png" width="49%" alt="Discord Zennrch" /></a>
 
 <img src="assets/work-header.png" width="100%" alt="Selected work" />
 
